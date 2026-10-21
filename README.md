@@ -17,6 +17,21 @@
 | 開発状況 | デモ版 |
 | 使用技術 | Unity 6000.3.10f1 (URP) / C# / UniTask / DOTween / Input System / ibisPaint |
 
+## 遊び方
+
+[unityroom](https://unityroom.com/games/square-deviant) で、ブラウザからそのまま遊べます。
+
+- 動作環境：PC のブラウザ（Windows / Mac。Chrome 推奨）。キーボードとマウスが必要です。スマートフォンには対応していません。
+
+| 操作 | キー | Rifleist | Sharp |
+| --- | --- | --- | --- |
+| 移動 | WASD | | |
+| 攻撃1 / 攻撃2 | 左クリック / 右クリック | | |
+| サブアクション1 | Q | ブロック崩しを開始 | 敵の怯み中に追撃 |
+| サブアクション2 | E | 90°回転 | 回復アイテムを使用 |
+| 必殺技 | Space | | |
+| ポーズ | Esc | | |
+
 ## テーマ：爽快感
 
 『BIOHAZARD RE:4』（Sharp編のアクション）、東方ProjectとUndertale（Rifleist編の弾幕シューティング）に強く影響を受け、「爽快感」をテーマに制作しました。
