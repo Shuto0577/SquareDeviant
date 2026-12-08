@@ -74,8 +74,8 @@
 
 Enumとif文で制御していた敵の行動を、ステートマシンパターンで一から作り直しました。状態ごとに処理が分かれるため、バグの発生箇所を限定できるようになりました。
 
-- `CommandoController.cs` / `CommandoStates.cs`：近接攻撃、射撃、特殊攻撃、必殺技など、最も複雑な行動パターンを持つボス敵（Commando）のAI制御です。
-- `S_EnemyBaseController.cs`：プレイヤーや壁の検知など、Sharp編のすべての敵に共通する処理をまとめた基底クラスです。
+- [`CommandoController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/Commando/CommandoController.cs) / [`CommandoStates.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/Commando/CommandoStates.cs)：近接攻撃、射撃、特殊攻撃、必殺技など、最も複雑な行動パターンを持つボス敵（Commando）のAI制御です。
+- [`S_EnemyBaseController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/S_EnemyBaseController.cs)：プレイヤーや壁の検知など、Sharp編のすべての敵に共通する処理をまとめた基底クラスです。
 
 ### 2. 継承による敵の拡張性
 
@@ -91,13 +91,13 @@ Enumとif文で制御していた敵の行動を、ステートマシンパタ�
 ### 4. ScriptableObjectとインターフェースによる疎結合
 
 - 体力や攻撃力などのパラメータを `ScriptableObject` でデータ化し、コードを変更せずに調整できるようにしました。
-- ダメージを受けるオブジェクトを `IDamageable` インターフェースで定義し、プレイヤーと敵のどちらにも同じ方法でダメージを与えられるようにしました。
+- ダメージを受けるオブジェクトを [`IDamageable`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/IDamageable.cs) インターフェースで定義し、プレイヤーと敵のどちらにも同じ方法でダメージを与えられるようにしました。
 
 ### 5. UniTaskとDOTweenによるUI演出
 
 『BIOHAZARD RE:4』のようなスタイリッシュで単調にならないUIを目指し、UniTaskとDOTweenを組み合わせてUIアニメーションを実装しました。
 
-- `StageIntroController.cs` / `ResultController.cs`：テキストやボタンの段階的な表示や入力待ちを、`Sequence` と `await` を使い、コールバックをネストさせずに一本の流れとして記述しています。
+- [`StageIntroController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/UI/Battle/StageIntroController.cs) / [`ResultController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/UI/Battle/ResultController.cs)：テキストやボタンの段階的な表示や入力待ちを、`Sequence` と `await` を使い、コールバックをネストさせずに一本の流れとして記述しています。
 
 ## 残っている課題
 
@@ -114,8 +114,10 @@ Enumとif文で制御していた敵の行動を、ステートマシンパタ�
 [CaringFailures](https://github.com/Shuto0577/CaringFailures)
 
 ## スクリプト
-こちらに置いてあります。
-[SquareDeviant/Scripts](https://github.com/Shuto0577/Scripts/tree/main/SquareDeviant)
+
+スクリプトは別のリポジトリにまとめています。読む順番もそちらに書いています。
+
+[Scripts/SquareDeviant](https://github.com/Shuto0577/Scripts/tree/main/SquareDeviant)
 
 ## 生成AIの利用
 
