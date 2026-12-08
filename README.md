@@ -113,6 +113,10 @@ Enumとif文で制御していた敵の行動を、ステートマシンパタ�
 
 [CaringFailures](https://github.com/Shuto0577/CaringFailures)
 
+## スクリプト
+こちらに置いてあります。
+[SquareDeviant/Scripts](https://github.com/Shuto0577/Scripts/tree/main/SquareDeviant)
+
 ## 生成AIの利用
 
 | ツール | 用途 |
