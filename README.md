@@ -1,7 +1,7 @@
 # SquareDeviant
 
 宗教組織「Messiah」が開発した装置により、全人類の体が強制的に四角になってしまう事件が起きた世界を舞台にした2Dアクションゲームです。プレイヤーはこの事態を止めるため、研究所へと乗り込みます。
-現在、Steamでのリリースを目指して個人開発中です。
+現在は開発を休止していますが、完成させてSteamでリリースする予定です。
 
 [<img width="640" alt="SquareDeviant プレイ動画" src="https://img.youtube.com/vi/XPA6sUci-JA/maxresdefault.jpg" />](https://youtu.be/XPA6sUci-JA)
 
@@ -14,7 +14,7 @@
 | ジャンル | 2Dアクション / 弾幕シューティング |
 | 開発期間 | 1年 |
 | 開発人数 | 1人（企画・設計・イラスト・実装まで全工程） |
-| 開発状況 | デモ版 |
+| 開発状況 | デモ版（開発休止中） |
 | 使用技術 | Unity 6000.3.10f1 (URP) / C# / UniTask / DOTween / Input System / ibisPaint |
 
 ## 遊び方
@@ -52,7 +52,7 @@
 
 ### キャラクターデザイン
 
-まだゲームには登場させられていませんが、異形種の敵も実装中です。デザインは、自分なりの独特な表現を目指して描いています。Spriteフォルダのデザインもぜひご覧ください。
+まだゲームには登場させられていませんが、異形種の敵も実装中です。デザインは、自分なりの独特な表現を目指して描いています。[Spriteフォルダ](./Sprite)のデザインもぜひご覧ください。
 
 **一例**
 
@@ -75,25 +75,21 @@
 Enumとif文で制御していた敵の行動を、ステートマシンパターンで一から作り直しました。状態ごとに処理が分かれるため、バグの発生箇所を限定できるようになりました。
 
 - [`CommandoController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/Commando/CommandoController.cs) / [`CommandoStates.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/Commando/CommandoStates.cs)：近接攻撃、射撃、特殊攻撃、必殺技など、最も複雑な行動パターンを持つボス敵（Commando）のAI制御です。
-- [`S_EnemyBaseController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/S_EnemyBaseController.cs)：プレイヤーや壁の検知など、Sharp編のすべての敵に共通する処理をまとめた基底クラスです。
+- [`S_EnemyBaseController.cs`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/Enemies/S/S_EnemyBaseController.cs)：プレイヤーや壁の検知など、Sharp編のすべての敵に共通する処理をまとめた基底クラスです。各敵はこれを継承し、決まったパターンに沿って独自の攻撃だけを書けばよいため、新しい敵を追加するときの実装コストを下げられました。
 
-### 2. 継承による敵の拡張性
-
-共通処理を基底クラスにまとめ、各敵がそれを継承することで、決まったパターンに沿って独自の攻撃を実装できるようにしました。これにより、新しい敵を追加する際の実装コストを下げています。
-
-### 3. ObjectPoolとUniTaskによる負荷対策
+### 2. ObjectPoolとUniTaskによる負荷対策
 
 弾幕や敵が大量に生成・破棄されるゲームシステムのため、そのままでは `Instantiate` / `Destroy` の負荷とガベージコレクションによってカクつきが発生していました。
 
 - **ObjectPool**：弾やエフェクトを使い回す方式に変更し、生成・破棄の負荷を抑えました。
 - **UniTask**：Coroutineの代わりに `UniTask` を採用し、非同期処理に伴うメモリ割り当てを抑えました。
 
-### 4. ScriptableObjectとインターフェースによる疎結合
+### 3. ScriptableObjectとインターフェースによる疎結合
 
 - 体力や攻撃力などのパラメータを `ScriptableObject` でデータ化し、コードを変更せずに調整できるようにしました。
 - ダメージを受けるオブジェクトを [`IDamageable`](https://github.com/Shuto0577/Scripts/blob/main/SquareDeviant/IDamageable.cs) インターフェースで定義し、プレイヤーと敵のどちらにも同じ方法でダメージを与えられるようにしました。
 
-### 5. UniTaskとDOTweenによるUI演出
+### 4. UniTaskとDOTweenによるUI演出
 
 『BIOHAZARD RE:4』のようなスタイリッシュで単調にならないUIを目指し、UniTaskとDOTweenを組み合わせてUIアニメーションを実装しました。
 
